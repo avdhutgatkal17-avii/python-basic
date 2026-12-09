@@ -48,18 +48,18 @@ class Order:
     self.event.set()
 # Method to update stock
   def update_stock(self):
-self.event.wait()
-if self.order_placed:
-self.stock = self.stock - self.quantity
-print("\nStock Update Thread")
-print("Stock updated successfully!")
-# Method to display order
-def display_order(self):
-print("\n----- Order Details -----")
-print("Order ID:", self.order_id)
-print("Product Name:", self.product)
-print("Quantity:", self.quantity)
- print("Available Stock:", self.stock)
+    self.event.wait()
+    if self.order_placed:
+      self.stock = self.stock - self.quantity
+      print("\nStock Update Thread")
+      print("Stock updated successfully!")
+# Method to display order  
+  def display_order(self):
+    print("\n----- Order Details -----")  
+    print("Order ID:", self.order_id)
+    print("Product Name:", self.product)
+    print("Quantity:", self.quantity)
+   print("Available Stock:", self.stock)
 try:
     # Accept order details
     oid = input("Enter Order ID: ")
