@@ -1,0 +1,180 @@
+# ============================================================
+# IMPORT REQUIRED LIBRARIES
+# ============================================================
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+# ============================================================
+# LOAD IRIS DATASET
+# ============================================================
+
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+
+
+# ============================================================
+# CREATE PANDAS DATAFRAME
+# ============================================================
+
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+
+
+# Add species column
+
+df['species'] = pd.Categorical.from_codes(
+    iris.target, iris.target_names
+)
+
+
+# Rename columns for easy understanding
+
+df.columns = [
+    'sepal_length',
+    'sepal_width',
+    'petal_length',
+    'petal_width',
+    'species'
+]
+
+
+print("ORIGINAL IRIS DATASET")
+print(df)
+
+
+# ============================================================
+# Q.1 CONVERT SEPAL LENGTH INTO NUMPY ARRAY
+# ============================================================
+
+sepal_array = np.array(df['sepal_length'])
+
+
+# Display first five elements
+
+print("\nFirst five elements:")
+print(sepal_array[:5])
+
+
+# Display shape
+
+print("\nShape of array:")
+print(sepal_array.shape)
+
+
+# ============================================================
+# Q.2 FILTER RECORDS WHERE PETAL LENGTH > 4.5
+# ============================================================
+
+filtered_data = df[df['petal_length'] > 4.5]
+
+
+# Display filtered records
+
+print("\nFiltered Records:")
+print(filtered_data)
+
+
+# Count flowers belonging to each species
+
+print("\nSpecies Count:")
+print(filtered_data['species'].value_counts())
+
+
+# ============================================================
+# Q.3 CALCULATE MEAN, MEDIAN AND STANDARD DEVIATION
+# ============================================================
+
+# Select four numerical columns
+
+numeric_data = df[
+    ['sepal_length', 'sepal_width',
+     'petal_length', 'petal_width']
+]
+
+
+# Calculate mean
+
+mean_values = np.mean(numeric_data, axis=0)
+
+
+# Calculate median
+
+median_values = np.median(numeric_data, axis=0)
+
+
+# Calculate standard deviation
+
+std_values = np.std(numeric_data, axis=0)
+
+
+# Store results in DataFrame
+
+statistics = pd.DataFrame({
+    'Mean': mean_values,
+    'Median': median_values,
+    'Standard Deviation': std_values
+}, index=numeric_data.columns)
+
+
+print("\nStatistical Summary:")
+print(statistics)
+
+
+# ============================================================
+# GROUP DATA ACCORDING TO SPECIES
+# ============================================================
+
+species_analysis = df.groupby('species')[
+    ['sepal_length', 'sepal_width',
+     'petal_length', 'petal_width']
+].mean()
+
+
+# Display average values
+
+print("\nSpecies-wise Average:")
+print(species_analysis)
+
+
+# Find species with highest average petal length
+
+highest_species = species_analysis['petal_length'].idxmax()
+
+
+print("\nSpecies with highest average petal length:")
+print(highest_species)
+
+
+# ============================================================
+# CREATE BAR GRAPH
+# ============================================================
+
+# Calculate average petal length for each species
+
+avg_petal = df.groupby('species')['petal_length'].mean()
+
+
+# Create bar graph
+
+plt.bar(
+    avg_petal.index,
+    avg_petal.values,
+    color=['red', 'green', 'blue']
+)
+
+
+# Add title and labels
+
+plt.title("Average Petal Length of Iris Species")
+
+plt.xlabel("Species")
+
+plt.ylabel("Average Petal Length (cm)")
+
+
+# Display graph
+
+plt.show()
